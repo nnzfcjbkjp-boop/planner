@@ -41,7 +41,7 @@ function routineCard(t){
 }
 function openForm(item=null){
  editing=item?.id||null;
- const type=active==='routine'?'routine':active==='todo'?'routine':active;
+ const type=item?.type || (active==='routine'?'routine':active==='todo'?'todo':active);
  const days=item?.days||[];
  $('view').innerHTML=`<div class="formview"><div class="eyebrow">${item?'Edit':'New'}</div><h2>${item?'Edit item':'Add '+(type==='routine'?'routine':type)}</h2>
  <div class="field"><label>Name</label><input id="fName" maxlength="70" placeholder="e.g. Yoga class" value="${esc(item?.name||'')}"></div>
