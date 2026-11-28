@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#493d68">
+<title>Routine Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="stage"><main class="phone">
+ <aside class="rail">
+  <button class="tab" data-tab="todo">Todo</button>
+  <button class="tab active" data-tab="routine">Routine</button>
+  <button class="tab" data-tab="event">Event</button>
+  <button class="tab" data-tab="checklist">Checklist</button>
+  <button class="tab" data-tab="more">More</button>
+ </aside>
+ <section class="content" id="content">
+  <div class="topline"><button class="menu" id="menuBtn" aria-label="Menu">▤</button></div>
+  <div id="view"></div>
+  <button class="fab" id="fab" aria-label="Toevoegen">+</button>
+ </section>
+ <div class="toast" id="toast"></div>
+</main></div>
+<script src="script.js" defer></script>
+</body>
+</html>
