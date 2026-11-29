@@ -456,5 +456,13 @@ body {
 
 }
 
+html {
+  overscroll-behavior-y: none;
+}
+
+body {
+  overscroll-behavior-y: none;
+}
+
 
 
