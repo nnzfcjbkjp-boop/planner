@@ -1582,4 +1582,120 @@ document.body.addEventListener("change", (event) => {
    START PLANNER
    ========================================================= */
 
+/* =========================================================
+   PULL TO REFRESH
+   ========================================================= */
+
+(() => {
+  let startY = 0;
+  let pulling = false;
+  let refreshing = false;
+
+  const threshold = 90;
+
+  const indicator = document.createElement("div");
+
+  indicator.id = "pullRefreshIndicator";
+  indicator.textContent = "↓ Trek omlaag om te verversen";
+
+  Object.assign(indicator.style, {
+    position: "fixed",
+    top: "12px",
+    left: "50%",
+    transform: "translate(-50%, -70px)",
+    padding: "10px 18px",
+    background: "#18243a",
+    color: "#ffffff",
+    borderRadius: "30px",
+    fontSize: "13px",
+    zIndex: "99999",
+    opacity: "0",
+    transition: "transform 0.2s, opacity 0.2s",
+    pointerEvents: "none",
+    whiteSpace: "nowrap"
+  });
+
+  document.body.appendChild(indicator);
+
+  function atTop() {
+    const view = $("view");
+
+    return (
+      window.scrollY <= 0 &&
+      (!view || view.scrollTop <= 0)
+    );
+  }
+
+  document.addEventListener("touchstart", (event) => {
+    if (
+      event.touches.length !== 1 ||
+      refreshing ||
+      !atTop()
+    ) {
+      pulling = false;
+      return;
+    }
+
+    startY = event.touches[0].clientY;
+    pulling = true;
+  }, { passive: true });
+
+  document.addEventListener("touchmove", (event) => {
+    if (!pulling || refreshing || !atTop()) return;
+
+    const currentY = event.touches[0].clientY;
+    const distance = currentY - startY;
+
+    if (distance <= 0) {
+      indicator.style.opacity = "0";
+      indicator.style.transform = "translate(-50%, -70px)";
+      return;
+    }
+
+    if (distance > 10) {
+      event.preventDefault();
+
+      const progress = Math.min(distance / threshold, 1);
+
+      indicator.style.opacity = "1";
+      indicator.style.transform =
+        `translate(-50%, ${Math.min(distance * 0.45, 65) - 70}px)`;
+
+      indicator.textContent =
+        distance >= threshold
+          ? "↑ Laat los om te verversen"
+          : "↓ Trek omlaag om te verversen";
+    }
+  }, { passive: false });
+
+  document.addEventListener("touchend", (event) => {
+    if (!pulling || refreshing) return;
+
+    const distance = event.changedTouches[0].clientY - startY;
+
+    pulling = false;
+
+    if (distance >= threshold && atTop()) {
+      refreshing = true;
+
+      indicator.textContent = "↻ Bezig met verversen...";
+
+      setTimeout(() => {
+        window.location.reload();
+      }, 250);
+
+      return;
+    }
+
+    indicator.style.opacity = "0";
+    indicator.style.transform = "translate(-50%, -70px)";
+  }, { passive: true });
+
+  document.addEventListener("touchcancel", () => {
+    pulling = false;
+    indicator.style.opacity = "0";
+    indicator.style.transform = "translate(-50%, -70px)";
+  });
+})();
+
 setPage("home", "home");
