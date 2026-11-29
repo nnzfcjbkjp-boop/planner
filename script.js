@@ -392,17 +392,36 @@ document.body.addEventListener("click", (event) => {
     renderCalendar(); return;
   }
   const dateButton = event.target.closest("[data-select-date]");
-  if (dateButton) { selectedDate = dateButton.dataset.selectDate; renderCalendar(); return; }
+  if (dateButton) { selectedDate = dateButton.dataset.selectDate; renderCalendar(); 
   const action = event.target.closest("[data-action]");
-  if (action) {
-    if (action.dataset.action === "refresh") {
-  window.location.reload();
-    if (action.dataset.action === "import") $("importFile").click();
-    if (action.dataset.action === "clear" && confirm("Alle plannergegevens definitief wissen? Maak eerst een back-up als je ze wilt bewaren.")) {
-      data = []; saveData(); setPage("home", "home"); showToast("Plannergegevens gewist");
-    }
-    return;
+
+if (action) {
+  const actionType = action.dataset.action;
+
+  if (actionType === "export") {
+    exportData();
   }
+
+  else if (actionType === "refresh") {
+    window.location.reload();
+  }
+
+  else if (actionType === "import") {
+    $("importFile").click();
+  }
+
+  else if (actionType === "clear") {
+    if (confirm("Alle plannergegevens definitief wissen? Maak eerst een back-up als je ze wilt bewaren.")) {
+      data = [];
+      saveData();
+      setPage("home", "home");
+      showToast("Plannergegevens gewist");
+    }
+  }
+
+  return;
+}
+
   if (event.target.id === "saveNotes") {
     localStorage.setItem("routine_planner_note_v1", $("notesText").value);
     showToast("Notities opgeslagen"); return;
