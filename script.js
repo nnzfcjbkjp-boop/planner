@@ -202,19 +202,36 @@ function renderCalendar() {
     <div class="section-head"><h2>Aankomend</h2></div>
     <div class="event-list">${data.filter((item) => item.type === "event" && item.date > selectedDate).sort((a,b) => a.date.localeCompare(b.date)).slice(0,5).map(eventRow).join("") || `<div class="empty">Geen aankomende events.</div>`}</div>`;
 }
+
 function renderMore() {
   setHeader("More", "EXTRA ONDERDELEN");
   $("view").innerHTML = `
     <div class="more-grid">
-      <button class="more-tile" data-view="checklist"><span>☷</span><strong>Checklists</strong></button>
-      <button class="more-tile" data-view="priorities"><span>⚑</span><strong>Prioriteiten</strong></button>
-      <button class="more-tile" data-view="notes"><span>▤</span><strong>Notities</strong></button>
-      <button class="more-tile" data-view="settings"><span>⚙</span><strong>Instellingen</strong></button>
-      <button class="more-tile" data-action="export"><span>⇧</span><strong>Exporteer data</strong></button>
-      <button class="more-tile" data-action="import"><span>⇩</span><strong>Importeer data</strong></button>
+      <button class="more-tile" data-view="checklist">
+        <span>☷</span><strong>Checklists</strong>
+      </button>
+      <button class="more-tile" data-view="priorities">
+        <span>⚑</span><strong>Prioriteiten</strong>
+      </button>
+      <button class="more-tile" data-view="notes">
+        <span>▤</span><strong>Notities</strong>
+      </button>
+      <button class="more-tile" data-view="settings">
+        <span>⚙</span><strong>Instellingen</strong>
+      </button>
+      <button class="more-tile" data-action="export">
+        <span>⇧</span><strong>Exporteer data</strong>
+      </button>
+      <button class="more-tile" data-action="refresh">
+        <span>↻</span><strong>Verversen</strong>
+      </button>
+      <button class="more-tile" data-action="import">
+        <span>⇩</span><strong>Importeer data</strong>
+      </button>
     </div>
     <input type="file" id="importFile" accept="application/json,.json" hidden>`;
 }
+
 function renderChecklist() {
   setHeader("Checklists", "LIJSTEN EN OVERZICHTEN");
   const lists = data.filter((item) => item.type === "checklist");
@@ -378,7 +395,8 @@ document.body.addEventListener("click", (event) => {
   if (dateButton) { selectedDate = dateButton.dataset.selectDate; renderCalendar(); return; }
   const action = event.target.closest("[data-action]");
   if (action) {
-    if (action.dataset.action === "export") exportData();
+    if (action.dataset.action === "refresh") {
+  window.location.reload();
     if (action.dataset.action === "import") $("importFile").click();
     if (action.dataset.action === "clear" && confirm("Alle plannergegevens definitief wissen? Maak eerst een back-up als je ze wilt bewaren.")) {
       data = []; saveData(); setPage("home", "home"); showToast("Plannergegevens gewist");
