@@ -314,3 +314,147 @@ body {
 }
 
 
+/* =========================================
+   COMPACTE WEERGAVE – IPHONE
+   ========================================= */
+
+@media (max-width: 699px) {
+
+  /* Algemene ruimte */
+  .app {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* Header */
+  .app-header {
+    gap: 10px;
+    margin-bottom: 21px;
+  }
+
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    font-size: 14px;
+    border-radius: 12px;
+  }
+
+  .app-header h1 {
+    font-size: 19px;
+  }
+
+  .icon-button {
+    width: 36px;
+    height: 36px;
+    font-size: 18px;
+  }
+
+  /* Statistieken */
+  .stats-grid {
+    gap: 7px;
+  }
+
+  .stat-card {
+    min-height: 90px;
+    padding: 12px 9px;
+    border-radius: 16px;
+  }
+
+  .stat-number {
+    font-size: 24px;
+    margin-bottom: 7px;
+  }
+
+  .stat-label {
+    font-size: 10px;
+  }
+
+  /* Sectietitels */
+  .section-head {
+    margin: 21px 0 10px;
+  }
+
+  .section-head h2 {
+    font-size: 15px;
+  }
+
+  .text-link {
+    font-size: 11px;
+  }
+
+  /* Prioriteitskaarten */
+  .priority-grid {
+    gap: 8px;
+  }
+
+  .priority-card {
+    padding: 13px;
+    border-radius: 15px;
+    gap: 10px;
+  }
+
+  .priority-card .flag {
+    font-size: 19px;
+    width: 26px;
+  }
+
+  .priority-card strong {
+    font-size: 13px;
+  }
+
+  .priority-card small {
+    font-size: 10px;
+  }
+
+  /* Taken en routines */
+  .task-list,
+  .routine-list,
+  .event-list {
+    gap: 7px;
+  }
+
+  .task-row,
+  .routine-row,
+  .event-row,
+  .list-row {
+    padding: 11px;
+    border-radius: 14px;
+    gap: 9px;
+  }
+
+  .task-name,
+  .row-title {
+    font-size: 12px;
+  }
+
+  .task-meta,
+  .row-sub {
+    font-size: 10px;
+  }
+
+  /* Navigatie onderaan */
+  .bottom-nav {
+    padding: 7px 4px 6px;
+    border-radius: 16px;
+  }
+
+  .nav-item {
+    font-size: 9px;
+    gap: 2px;
+  }
+
+  .nav-icon {
+    font-size: 18px;
+  }
+
+  /* Plusknop */
+  .fab {
+    width: 52px;
+    height: 52px;
+    font-size: 29px;
+  }
+
+}
+
+
+
