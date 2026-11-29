@@ -513,5 +513,60 @@ body {
   font-weight: 800;
 }
 
+/* COMPACTE ONDERNAVIGATIE */
+
+.bottom-nav {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(6px + env(safe-area-inset-bottom));
+
+  width: calc(100% - 32px);
+  max-width: 520px;
+
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+
+  padding: 5px 4px;
+
+  border: 1px solid var(--line);
+  border-radius: 16px;
+
+  background: rgba(25, 38, 65, .97);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+
+  box-shadow: 0 5px 20px rgba(0,0,0,.15);
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+
+  min-height: 48px;
+  padding: 3px 2px;
+
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.nav-icon {
+  font-size: 18px;
+  line-height: 1;
+}
+
+.nav-item.active {
+  color: var(--lime);
+  font-weight: 800;
+}
 
 
