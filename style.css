@@ -202,3 +202,18 @@ button { cursor: pointer; }
   filter: invert(1);
   margin-left: 8px;
 }
+
+
+/* Voorkom automatisch inzoomen op iPhone */
+.field input,
+.field select,
+.field textarea {
+  font-size: 16px !important;
+}
+
+/* Behoud dezelfde grootte bij datum- en tijdvelden */
+.field input[type="date"],
+.field input[type="time"] {
+  font-size: 16px !important;
+}
+
